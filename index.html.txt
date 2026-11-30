@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Olimpiada Testi</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            background: #f4f4f9;
+        }
+        .test-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: auto;
+        }
+        h2 {
+            color: #333;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h2>Huquq fanidan test</h2>
+        <div id="quiz"></div>
+        <button onclick="calculateResult()">Natijani bilish</button>
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "O'zbekiston Respublikasi Konstitutsiyasi qabul qilingan sana?", a: "8 dekabr" },
+            { q: "O'zbekiston suveren davlatmi?", a: "ha" }
+        ];
+
+        const quizDiv = document.getElementById('quiz');
+        questions.forEach((item, index) => {
+            quizDiv.innerHTML += `
+                <div class="question">
+                    <p>${index + 1}. ${item.q}</p>
+                    <input type="text" id="q${index}">
+                </div>
+            `;
+        });
+
+        function calculateResult() {
+            let score = 0;
+            questions.forEach((item, index) => {
+                const userAns = document.getElementById(`q${index}`).value.trim().toLowerCase();
+                if(userAns === item.a.toLowerCase()) score++;
+            });
+            document.getElementById('result').innerText = `Natija: ${score}/${questions.length}`;
+        }
+    </script>
+</body>
+</html>
+
